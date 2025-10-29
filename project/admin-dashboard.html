@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - Library Management</title>
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Google API Client Library -->
+    <script async defer src="https://apis.google.com/js/api.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <div class="container">
+          <div class="header-content">
+            <div class="logo">
+              <span class="logo-icon">📚</span>
+              <h1>Library Management System</h1>
+            </div>
+            <div class="user-info">
+              <span id="user-email"></span>
+              <span id="user-role" class="role-badge"></span>
+              <button id="btn-logout" class="btn btn-secondary">Logout</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="main-layout">
+        <nav class="sidebar">
+          <div class="sidebar-header">
+            <h3>Admin Dashboard</h3>
+          </div>
+          <ul class="sidebar-nav">
+            <li class="nav-item">
+              <a href="#" class="nav-link active" data-panel="dashboard">
+                <span class="nav-icon">📊</span>
+                <span>Dashboard</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#" class="nav-link" data-panel="users">
+                <span class="nav-icon">👥</span>
+                <span>User Management</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#" class="nav-link" data-panel="books">
+                <span class="nav-icon">📖</span>
+                <span>Book Catalog</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#" class="nav-link" data-panel="circulation">
+                <span class="nav-icon">🔄</span>
+                <span>Circulation</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#" class="nav-link" data-panel="reports">
+                <span class="nav-icon">📈</span>
+                <span>Reports</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#" class="nav-link" data-panel="maintenance">
+                <span class="nav-icon">🔧</span>
+                <span>Maintenance</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#" class="nav-link" data-panel="online-books">
+                <span class="nav-icon">🌐</span>
+                <span>Online Books</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <main class="main-content">
+          <!-- Dashboard Panel -->
+          <section id="panel-dashboard" class="panel">
+            <div class="page-header">
+              <h2 class="page-title">Admin Dashboard</h2>
+            </div>
+
+            <div class="stats-container">
+              <div class="stat-card stat-primary">
+                <div class="stat-icon">📚</div>
+                <div class="stat-value" id="stat-total-books">0</div>
+                <div class="stat-label">Total Books</div>
+              </div>
+              <div class="stat-card stat-success">
+                <div class="stat-icon">📖</div>
+                <div class="stat-value" id="stat-total-copies">0</div>
+                <div class="stat-label">Total Copies</div>
+              </div>
+              <div class="stat-card stat-warning">
+                <div class="stat-icon">📋</div>
+                <div class="stat-value" id="stat-active-loans">0</div>
+                <div class="stat-label">Active Loans</div>
+              </div>
+              <div class="stat-card stat-danger">
+                <div class="stat-icon">⚠️</div>
+                <div class="stat-value" id="stat-overdue">0</div>
+                <div class="stat-label">Overdue</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Quick Actions</h3>
+              </div>
+              <div class="button-group">
+                <button class="btn" onclick="showPanel('users')">
+                  Manage Users
+                </button>
+                <button class="btn btn-success" onclick="showPanel('books')">
+                  Add Books
+                </button>
+                <button
+                  class="btn btn-warning"
+                  onclick="showPanel('online-books')">
+                  Upload Online Books
+                </button>
+                <button
+                  class="btn btn-secondary"
+                  onclick="showPanel('reports')">
+                  View Reports
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Users Panel -->
+          <section id="panel-users" class="panel" style="display: none">
+            <div class="page-header">
+              <h2 class="page-title">User Management</h2>
+              <button
+                class="btn btn-success"
+                onclick="window.location.href='register.html'">
+                Add New User
+              </button>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">All Users</h3>
+              </div>
+              <div class="table-container">
+                <table class="table" id="users-table">
+                  <thead>
+                    <tr>
+                      <th>Email</th>
+                      <th>Role</th>
+                      <th>Created</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <!-- Users will be loaded here -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- Books Panel -->
+          <section id="panel-books" class="panel" style="display: none">
+            <div class="page-header">
+              <h2 class="page-title">Book Catalog</h2>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Add / Update Book</h3>
+              </div>
+              <div class="form-group">
+                <input
+                  id="book-id"
+                  class="form-control"
+                  placeholder="(leave empty to auto-generate) ISBN or id" />
+              </div>
+              <div class="form-group">
+                <input
+                  id="book-title"
+                  class="form-control"
+                  placeholder="Title"
+                  required />
+              </div>
+              <div class="form-group">
+                <input
+                  id="book-author"
+                  class="form-control"
+                  placeholder="Author" />
+              </div>
+              <div class="form-group">
+                <input
+                  id="book-subject"
+                  class="form-control"
+                  placeholder="Subject" />
+              </div>
+              <div class="form-group">
+                <input
+                  id="book-copies"
+                  class="form-control"
+                  placeholder="Copies (number)"
+                  type="number" />
+              </div>
+              <div class="button-group">
+                <button id="btn-save-book" class="btn">Save Book</button>
+                <button id="btn-clear-book" class="btn btn-secondary">
+                  Clear
+                </button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Search Catalog</h3>
+              </div>
+              <div class="form-group">
+                <input
+                  id="search-q"
+                  class="form-control"
+                  placeholder="title, author or subject" />
+              </div>
+              <button id="btn-search" class="btn">Search</button>
+              <div class="table-container">
+                <table class="table" id="books-table">
+                  <thead>
+                    <tr>
+                      <th>Title</th>
+                      <th>Author</th>
+                      <th>Subject</th>
+                      <th>Available</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <!-- Books will be loaded here -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- Circulation Panel -->
+          <section id="panel-circulation" class="panel" style="display: none">
+            <div class="page-header">
+              <h2 class="page-title">
+                Circulation (Issue / Return / Renew / Reserve)
+              </h2>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Issue Book</h3>
+              </div>
+              <div class="form-group">
+                <input
+                  id="issue-book-id"
+                  class="form-control"
+                  placeholder="book id" />
+              </div>
+              <div class="form-group">
+                <input
+                  id="issue-user-email"
+                  class="form-control"
+                  placeholder="user email" />
+              </div>
+              <div class="form-group">
+                <input
+                  id="issue-days"
+                  class="form-control"
+                  type="number"
+                  placeholder="days to borrow (default 14)" />
+              </div>
+              <button id="btn-issue" class="btn">Issue</button>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Return / Renew / Reserve</h3>
+              </div>
+              <div class="form-group">
+                <input
+                  id="tx-id"
+                  class="form-control"
+                  placeholder="transaction id" />
+              </div>
+              <div class="button-group">
+                <button id="btn-return" class="btn">Return</button>
+                <button id="btn-renew" class="btn">Renew</button>
+                <button id="btn-reserve" class="btn">Reserve</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Active Transactions</h3>
+              </div>
+              <div class="table-container">
+                <table class="table" id="tx-table">
+                  <thead>
+                    <tr>
+                      <th>TxID</th>
+                      <th>Book</th>
+                      <th>User</th>
+                      <th>Due</th>
+                      <th>Returned</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <!-- Transactions will be loaded here -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- Reports Panel -->
+          <section id="panel-reports" class="panel" style="display: none">
+            <div class="page-header">
+              <h2 class="page-title">Reports</h2>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Summary</h3>
+              </div>
+              <div id="report-summary" class="muted">Loading...</div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Overdue</h3>
+              </div>
+              <div id="report-overdue"></div>
+            </div>
+          </section>
+
+          <!-- Maintenance Panel -->
+          <section id="panel-maintenance" class="panel" style="display: none">
+            <div class="page-header">
+              <h2 class="page-title">IT Maintenance</h2>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">System Maintenance</h3>
+              </div>
+              <p class="muted">
+                Actions for technicians: run simple DB backup export (JSON),
+                repair counts, and view logs.
+              </p>
+              <div class="button-group">
+                <button id="btn-export-json" class="btn">
+                  Export DB (JSON)
+                </button>
+                <button id="btn-repair-counts" class="btn">
+                  Repair Book Counts
+                </button>
+              </div>
+              <pre id="output" class="output-area"></pre>
+            </div>
+          </section>
+
+          <!-- Online Books Panel -->
+          <section id="panel-online-books" class="panel" style="display: none">
+            <div class="page-header">
+              <h2 class="page-title">Online Books</h2>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">
+                  Upload Books to Google Drive (Admin Only)
+                </h3>
+              </div>
+              <p class="muted">
+                Upload digital copies of books for students to read online.
+              </p>
+              <div class="form-group">
+                <button id="btn-signin-google" class="btn drive-btn">
+                  Sign in to Google
+                </button>
+              </div>
+              <div class="form-group">
+                <input id="book-file" type="file" class="form-control" />
+              </div>
+              <div class="form-group">
+                <input
+                  id="drive-book-title"
+                  class="form-control"
+                  placeholder="Book Title" />
+              </div>
+              <div class="form-group">
+                <input
+                  id="drive-book-author"
+                  class="form-control"
+                  placeholder="Author" />
+              </div>
+              <button id="btn-upload-drive" class="btn drive-btn">
+                Upload to Google Drive
+              </button>
+              <div id="upload-status" class="upload-status muted"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Available Online Books</h3>
+              </div>
+              <div class="table-container">
+                <table class="table" id="online-books-table">
+                  <thead>
+                    <tr>
+                      <th>Title</th>
+                      <th>Author</th>
+                      <th>Drive Link</th>
+                      <th>Upload Date</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <!-- Online books will be loaded here -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

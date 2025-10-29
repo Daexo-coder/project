@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Dashboard - Library Management</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <div class="container">
+          <div class="header-content">
+            <div class="logo">
+              <span class="logo-icon">📚</span>
+              <h1>Library Management System</h1>
+            </div>
+            <div class="user-info">
+              <span id="user-email"></span>
+              <span id="user-role" class="role-badge"></span>
+              <button id="btn-logout" class="btn btn-secondary">Logout</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="main-layout">
+        <nav class="sidebar">
+          <div class="sidebar-header">
+            <h3>Student Dashboard</h3>
+          </div>
+          <ul class="sidebar-nav">
+            <li class="nav-item">
+              <a href="#" class="nav-link active" data-panel="dashboard">
+                <span class="nav-icon">📊</span>
+                <span>Dashboard</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#" class="nav-link" data-panel="books">
+                <span class="nav-icon">📖</span>
+                <span>Book Catalog</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#" class="nav-link" data-panel="online-books">
+                <span class="nav-icon">🌐</span>
+                <span>Online Books</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="#" class="nav-link" data-panel="my-books">
+                <span class="nav-icon">📋</span>
+                <span>My Books</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <main class="main-content">
+          <!-- Dashboard Panel -->
+          <section id="panel-dashboard" class="panel">
+            <div class="page-header">
+              <h2 class="page-title">Student Dashboard</h2>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Welcome, Student!</h3>
+              </div>
+              <p>This is your student dashboard. You can:</p>
+              <ul>
+                <li>Browse and search the book catalog</li>
+                <li>Read online books</li>
+                <li>View your borrowed books</li>
+                <li>Renew books if available</li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- Books Panel -->
+          <section id="panel-books" class="panel" style="display: none">
+            <div class="page-header">
+              <h2 class="page-title">Book Catalog</h2>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Search Catalog</h3>
+              </div>
+              <div class="form-group">
+                <input
+                  id="search-q"
+                  class="form-control"
+                  placeholder="title, author or subject" />
+              </div>
+              <button id="btn-search" class="btn">Search</button>
+              <div class="table-container">
+                <table class="table" id="books-table">
+                  <thead>
+                    <tr>
+                      <th>Title</th>
+                      <th>Author</th>
+                      <th>Subject</th>
+                      <th>Available</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <!-- Books will be loaded here -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- Online Books Panel -->
+          <section id="panel-online-books" class="panel" style="display: none">
+            <div class="page-header">
+              <h2 class="page-title">Online Books</h2>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Available Online Books</h3>
+              </div>
+              <div class="table-container">
+                <table class="table" id="online-books-table">
+                  <thead>
+                    <tr>
+                      <th>Title</th>
+                      <th>Author</th>
+                      <th>Drive Link</th>
+                      <th>Upload Date</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <!-- Online books will be loaded here -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- My Books Panel -->
+          <section id="panel-my-books" class="panel" style="display: none">
+            <div class="page-header">
+              <h2 class="page-title">My Books</h2>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Currently Borrowed</h3>
+              </div>
+              <div class="table-container">
+                <table class="table" id="my-books-table">
+                  <thead>
+                    <tr>
+                      <th>Book</th>
+                      <th>Due Date</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <!-- My books will be loaded here -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
